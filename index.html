@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>天行九歌经典语录 | 倾城之恋</title>
+    <!-- 添加钢笔手写字体 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+         
+
+         /* 打赏按钮样式 */
+        .reward-link {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #ff6b6b, #ff8787);
+            color: white;
+            padding: 10 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .reward-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+        .reward-icon {
+            font-size: 16px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            overflow: hidden;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 添加信纸背景效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 79px, #abced4 79px, #abced4 81px, transparent 81px),
+                linear-gradient(#eee .1em, transparent .1em);
+            background-size: 100% 1.2em;
+            background-color: #fff;
+            opacity: 0.3;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.8s ease-in;
+        }
+
+        .container.show {
+            opacity: 1;
+        }
+
+        .card {
+            position: absolute;
+            width: calc(100vw - 64px);
+            height: min(70vh, 600px);
+            max-width: 400px;
+            max-height: 600px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08),
+                        0 2px 8px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            user-select: none;
+            text-align: center;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform-origin: center center;
+            backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        /* 添加卡片纸张纹理效果 */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, 
+                    rgba(255,255,255, 0) 48%, 
+                    rgba(252,252,252, 0.7) 50%, 
+                    rgba(255,255,255, 0) 52%),
+                linear-gradient(-45deg, 
+                    rgba(255,255,255, 0) 48%, 
+                    rgba(252,252,252, 0.7) 50%, 
+                    rgba(255,255,255, 0) 52%);
+            background-size: 200px 200px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 60px;
+            color: rgba(0, 0, 0, 0.05);
+            font-family: Georgia, serif;
+        }
+
+        .quote {
+            font-size: clamp(1rem, 4vw, 1.4rem);
+            line-height: 1.8;
+            color: #2c3e50;
+            margin-bottom: clamp(15px, 4vw, 30px);
+            padding: clamp(10px, 3vw, 20px);
+            font-weight: 500;
+            position: relative;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+
+        .source {
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            color: #7f8c8d;
+            font-weight: 400;
+            position: relative;
+            padding-top: clamp(10px, 3vw, 20px);
+            z-index: 1;
+        }
+
+        .source::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .copy-btn {
+            position: absolute;
+            bottom: clamp(15px, 4vw, 25px);
+            right: clamp(15px, 4vw, 25px);
+            padding: clamp(6px, 2vw, 10px) clamp(12px, 3vw, 20px);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            color: #34495e;
+            transition: all 0.3s ease;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05),
+                       inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08),
+                       inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        .copy-btn.copied {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: calc(100vw - 64px);
+                height: 75vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                width: calc(100vw - 64px);
+                height: 70vh;
+            }
+
+            .card::before {
+                font-size: 40px;
+                top: 15px;
+                left: 15px;
+            }
+        }
+
+        /* 添加横屏支持 */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .card {
+                width: calc(70vw - 64px);
+                height: 85vh;
+            }
+
+            .quote {
+                font-size: clamp(0.9rem, 3vw, 1.2rem);
+                margin-bottom: clamp(10px, 3vw, 20px);
+            }
+
+            .source {
+                font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+            }
+        }
+
+        /* 添加小屏幕设备的优化 */
+        @media (max-height: 500px) {
+            .card {
+                padding: 15px;
+            }
+
+            .quote {
+                margin-bottom: 10px;
+            }
+
+            .copy-btn {
+                bottom: 10px;
+                right: 10px;
+                padding: 5px 10px;
+            }
+        }
+
+        /* 添加超大屏幕的��化 */
+        @media (min-width: 1200px) {
+            .card {
+                max-width: 450px;
+                max-height: 650px;
+            }
+
+            .quote {
+                font-size: 1.5rem;
+            }
+
+            .source {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* 添加安全区域适配 */
+        @supports (padding: env(safe-area-inset-bottom)) {
+            .container {
+                padding-bottom: env(safe-area-inset-bottom);
+                padding-top: env(safe-area-inset-top);
+                padding-left: env(safe-area-inset-left);
+                padding-right: env(safe-area-inset-right);
+            }
+        }
+
+        /* 添加页面整体纹理 */
+        .texture-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/png;base64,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');
+            opacity: 0.02;
+            pointer-events: none;
+        }
+
+        /* 添加卡片背景纹理样式 */
+        .card {
+            // ... 原有样式保持不变 ...
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        /* 定义不同的背景纹理类 */
+        .pattern-flower {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M30 30c2-2 4-4 6-4s4 2 6 4-2 4-4 6-4-2-6-4zm0 0c-2 2-4 4-6 4s-4-2-6-4 2-4 4-6 4 2 6 4z' stroke='rgba(136, 136, 136, 0.05)' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .pattern-cloud {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 20c5.523 0 10 4.477 10 10s-4.477 10-10 10-10-4.477-10-10 4.477-10 10-10zm0 2a8 8 0 100 16 8 8 0 000-16z' fill='rgba(136, 136, 136, 0.05)'/%3E%3C/svg%3E");
+        }
+
+        .pattern-star {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 20l3.09 6.26L40 27.35l-5 4.87 1.18 6.88L30 35.86l-6.18 3.24 1.18-6.88-5-4.87 6.91-1.09z' fill='rgba(136, 136, 136, 0.05)'/%3E%3C/svg%3E");
+        }
+
+        .pattern-heart {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 20c3-5 7-7 12-7 6 0 11 4 11 11 0 11-13 19-23 29-10-9-23-18-23-29 0-7 5-11 11-11 5 0 9 2 12 7z' fill='rgba(136, 136, 136, 0.05)'/%3E%3C/svg%3E");
+        }
+
+        .pattern-rain {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 30l2 4m8-4l2 4m8-4l2 4m8-4l2 4' stroke='rgba(136, 136, 136, 0.05)' stroke-width='1'/%3E%3C/svg%3E");
+        }
+
+        /* 小屏幕优化时的内边距调整 */
+        @media (max-width: 360px) {
+            .card {
+                padding: 20px;
+            }
+
+            .quote {
+                padding: clamp(8px, 2vw, 15px);
+            }
+        }
+
+        /* 添加启动页样式 */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .splash-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash-text {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 4rem;
+            color: #333;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 0.5rem;
+            animation: fadeIn 0.8s ease-out;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .splash-text::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.2);
+            animation: expandLine 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes expandLine {
+            from {
+                width: 0;
+            }
+            to {
+                width: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 添加启动页 -->
+    <div class="splash-screen">
+        <div class="splash-text">天行九歌</div>
+    </div>
+     <!-- 打赏跳转链接 -->
+    <a href="https://play9377.github.io/Crowdfunding/index4.html" class="reward-link" target="_blank" rel="noopener">
+        <span class="reward-icon">☕</span>
+        <span>打赏支持</span>
+    </a>
+    <div class="texture-overlay"></div>
+    <div class="container" id="container"></div>
+
+    <script>
+        // 在原有脚本开始前添加启动页控制代码
+        window.addEventListener('load', () => {
+            const splashScreen = document.querySelector('.splash-screen');
+            const container = document.querySelector('.container');
+            
+            // 1秒后淡出启动页
+            setTimeout(() => {
+                splashScreen.classList.add('fade-out');
+                container.classList.add('show');
+                
+                // 启动页完全消失后移除它
+                setTimeout(() => {
+                    splashScreen.remove();
+                }, 800);
+            }, 1000);
+        });
+
+        const quotes = [
+            { text: "七国的天下，我要九十九。", source: "《天行九歌》韩非" },
+            { text: "有形的生命的确非常脆弱，但是无形的力量就会坚不可破。", source: "《天行九歌》韩非" },
+            { text: "天地之法，执行不怠。", source: "《天行九歌》韩非" },
+            { text: "十年可见春去秋来，百年可证生老病死，千年可叹王朝更替，万年可见斗转星移。", source: "《天行九歌》韩非" },
+            { text: "凡人如果用一天的视野，去窥探百万年的天地，是否就如同井底之蛙。", source: "《天行九歌》韩非" },
+            { text: "不管愿不愿意，我们都置身在这个名为天下的权力漩涡之中，这已经无法改变。", source: "《天行九歌》韩非" },
+            { text: "我给这股无形的力量起了一个名字叫做流沙。", source: "《天行九歌》韩非" },
+            { text: "水太深的地方会掩藏太多的真相，只有等潮水退去，才能看清楚那些不为人知的杂草和暗礁。", source: "《天行九歌》卫庄" },
+            { text: "有些人天生就属于深夜。", source: "《天行九歌》卫庄" },
+            { text: "在最深沉的夜里，连自己的影子都会离你而去。", source: "《天行九歌》卫庄" },
+            { text: "向黑暗走去的人，或许会被黑暗吞噬，或许会化作明灯。", source: "《天行九歌》卫庄" },
+            { text: "天空没有痕迹，风雨已在心中。", source: "《天行九歌》卫庄" },
+            { text: "雨丝中带着熟悉的血腥，这才是属于夜晚的气味。", source: "《天行九歌》卫庄" },
+            { text: "天下寥寥，苍生涂涂，诸子百家，唯我纵横。", source: "《天行九歌》鬼谷子" },
+            { text: "一怒而诸侯惧，安居则天下息。", source: "《天行九歌》鬼谷子" },
+            { text: "利益这杯美酒让人陶醉，但也同样剧毒无比。", source: "《天行九歌》紫女" },
+            { text: "敢于弯腰的树枝，便不会被冰雪压折。", source: "《天行九歌》紫女" },
+            { text: "在落子的瞬间，棋手也是心魔控制的棋子。", source: "《天行九歌》紫女" },
+            { text: "这世上的事情，有的时候看似有利实则无利，看似劣势却是优势。", source: "《天行九歌》紫女" },
+            { text: "不要随意翻动回忆，因为它是不可测的深渊。", source: "《天行九歌》紫女" },
+            { text: "想要看清雾中的景物，不能仅仅相信自己的眼睛。", source: "《天行九歌》紫女" },
+            { text: "暴露自己在意的东西，往往会让敌人看清你的弱点。", source: "《天行九歌》张良" },
+            { text: "有些人没有见过汪洋，以为江河最为壮美，而有些人，通过一片落叶，却能看到整个秋天。", source: "《天行九歌》张良" },
+            { text: "行万里路，才能见天地之广阔。心，如果在深井，眼中的天空就会变小。", source: "《天行九歌》张良" },
+            { text: "善观气象者，望云知变，闻风而动。", source: "《天行九歌》张良" },
+            { text: "皑皑血衣候，石上翡翠虎。碧海潮女妖，月下蓑衣客。", source: "《天行九歌》佚名" },
+            { text: "夜幕降临，还不是最黑暗的时刻，因为梦魇还没有开始。", source: "《天行九歌》姬无夜" },
+            { text: "在政客眼中，世上只有两种人，垫脚石和绊脚石。所有可能强过自己的人，都是潜在的威胁。", source: "《天行九歌》翡翠虎" },
+            { text: "蝎子和人最大的区别在于，蝎子往往会亮出自己的狠毒，而人则会将之隐藏。", source: "《天行九歌》白亦非" },
+            { text: "天空其实是无色的，但眼睛欺骗了你；灵魂其实是无欲的，但感情欺骗了你。", source: "《天行九歌》子言孤铭" },
+            { text: "枯井中的人仰观宇宙万千，坐拥天下者四顾高墙如井。", source: "《天行九歌》韩非" },
+            { text: "执着与执念的区别，前者是为了守护珍视的人，后者则是逃避内心的怯懦。", source: "《天行九歌》韩非" },
+            { text: "强者可以随时改变规则，而弱者根本没有资格来制定规则。", source: "《天行九歌》卫庄" },
+            { text: "既然这世界没有规则，不如就由我来创造。", source: "《天行九歌》卫庄" },
+            { text: "盘枝错节，寻根究底，眼前所见是否会欺骗双眼？", source: "《天行九歌》韩非" },
+            { text: "心之所向，同策同谋，世事多变休好戏连台？", source: "《天行九歌》张良" },
+            { text: "前路不明，退无可退，出鞘的利剑为谁而低吟？", source: "《天行九歌》卫庄" },
+            { text: "水面的涟漪虽然暂时消散了，但是仍会有人记得，风曾经吹过。", source: "《天行九歌》韩非" },
+            { text: "死亡并不可怕，尤其对一个死过一次的人来说，每个人都会死，不是吗？", source: "《天行九歌》韩非" },
+            { text: "高山变成深谷，沧海化为桑田，夏冬的枯荣，国家的兴衰，人的生死，真的是神秘莫测。", source: "《天行九歌》韩非" },
+            { text: "这种力量，就在身边，充盈了整个天地。", source: "《天行九歌》韩非" },
+            { text: "时间对未知事物的无法预见，不能好高骛远，一切都在自然法则中运行，说无法预知未来，冥冥之中又已是定局。", source: "《天行九歌》韩非" },
+            { text: "若承受不了十指连心的痛楚，就别去轻易拼凑记忆的碎片。", source: "《天行九歌》紫女" },
+            { text: "锋芒毕露不一定耀眼，忍辱负重才是求生之道。", source: "《天行九歌》韩非" },
+            { text: "世间本没有相思，奈何分离人世，将痴心种出了果实。", source: "《天行九歌》红莲" },
+            { text: "每盏灯光下都有照不亮的黑影。越繁华的城市越像一座丛林，潮湿阴暗的角落里充满了危险的猛兽，随时准备撕碎无辜弱小的猎物。", source: "《天行九歌》卫庄" },
+            { text: "想见我，或是不想见我的人，终于还是要再见面了。", source: "《天行九歌》卫庄" },
+            { text: "你动了紫兰轩的人，唯一的结果就是以命偿命。", source: "《天行九歌》卫庄" },
+            { text: "问题是，为什么你会有女人就不是对手的可笑错觉呢！", source: "《天行九歌》紫女" },
+            { text: "你身边美女如云，就算要伤公子心，也轮不到我。", source: "《天行九歌》红莲" },
+            { text: "那你是贵胄王侯的出入场所，我身分卑微，可不沾这份光。", source: "《天行九歌》某角色" },
+            { text: "他们做的事情如果算是一首诗，那必定是一首血腥无比的诗。", source: "《天行九歌》韩非" },
+            { text: "亦师亦友，逆鳞之剑。", source: "《天行九歌》韩非" },
+            { text: "剑刃一线，决定生死。", source: "《天行九歌》卫庄" },
+            { text: "每一道奇怪的谜题，往往意味着一个有趣的答案。", source: "《天行九歌》韩非" },
+            { text: "术以知奸，以刑折法，这就是流沙。", source: "《天行九歌》韩非" },
+            { text: "法的贯彻正是为了安国定邦。", source: "《天行九歌》韩非" },
+            { text: "梦想说起来很美，但却非常脆弱，现实一点好。", source: "《天行九歌》韩非" },
+            { text: "举杯的目的，从来不在于酒。", source: "《天行九歌》韩非" },
+            { text: "时间的空白往往是用来掩饰不忍直视的真相。", source: "《天行九歌》韩非" },
+            { text: "在执权者眼中，世上只有两种人，垫脚石和绊脚石。", source: "《天行九歌》韩非" },
+            { text: "秦时升明月，天行纵九歌。", source: "《天行九歌》主题曲" },
+            { text: "有的人在浅摊上只能说等死，而有的人确实在等待水落石出。", source: "《天行九歌》卫庄" },
+            { text: "今晚会有人死去，一如既往。", source: "《天行九歌》卫庄" },
+            { text: "世上只有两种承诺，一个是骗自己的，一种是以为能骗住别人的。", source: "《天行九歌》紫女" },
+            { text: "想要看清雾中的景物，不能仅仅相信自己的眼睛。", source: "《天行九歌》飞鸟" },
+            { text: "向黑暗走去的人，或许会被黑暗吞噬，或许会被化作明灯。", source: "《天行九歌》韩非" },
+            { text: "你抱着这些书干什么。这里面有黄金珍宝，有美颜如玉，还有宇宙海天，很值钱的，而且都是易燃品。", source: "《天行九歌》韩非" },
+            { text: "有没有如胶似漆。胶和漆，易燃，易燃。", source: "《天行九歌》韩非" },
+            { text: "我看这屋里最值钱的，就是你了。", source: "《天行九歌》韩非" },
+            { text: "三人行必有我师嘛。", source: "《天行九歌》张良" },
+            { text: "主人天泽素好名兵力器，我也略懂一二。", source: "《天行九歌》某门客" },
+            { text: "夜幕在明，那八玲珑一定在暗，藏在我们意想不到的黑暗里。", source: "《天行九歌》卫庄" },
+            { text: "原来不是金蝉，而是黄雀，束手，那得看，谁才是那只螳螂。", source: "《天行九歌》韩非" },
+            { text: "魏武卒的顽强令秦军吃了不少苦头。", source: "《天行九歌》某将军" },
+            { text: "秦国把我国的文武肱骨之臣都列入了死亡名单，由一个名为罗网的暗杀组织执行。", source: "《天行九歌》韩非" },
+            { text: "明枪易躲，暗箭难防，这可如何是好。", source: "《天行九歌》某大臣" },
+            { text: "没有过人的头脑，在险恶的乱世中如何立足。", source: "《天行九歌》韩非" },
+            { text: "执剑之人，对剑以外的任何事物所起的贪欲，都会成为他的弱点。", source: "《天行九歌》盖聂" },
+            { text: "破局，就需要你那双锐利的双眼。", source: "《天行九歌》韩非" },
+            { text: "未来虽然遥不可及，但并非不可预见。", source: "《天行九歌》张良" },
+            { text: "随您说了，亦真亦假，迷局如梦，只有置身事外，俯瞰全局，才能找到，唯一出路。", source: "《天行九歌》紫女" },
+            { text: "只要四十二名甲兵各自付出一年俸禄，便能凑成所需金额，如双方相互信任，甲兵为公子康偿还债务，公子康也以白金相赠，两全其美，而不替公子康偿还赌债，甲兵毫无亏损，公子康自会殒命，答案看似必然，实则还有一种可能。", source: "《天行九歌》韩非" },
+            { text: "那就是，公子康用手下甲兵的俸禄还了债务，而额外的白金却被自己私纳，甲兵不仅没有收益，反而少了一年俸禄，而以公子康往日所为，此种情况的可能，最大。", source: "《天行九歌》韩非" },
+            { text: "最终，甲兵四十二人，无一愿意拿出俸禄，公子康也就此殒命。", source: "《天行九歌》旁白" },
+            { text: "天子已死，诸王纷争。逐鹿中原，乱世七雄。逝者如川，天行九歌。", source: "《天行九歌》开篇语" },
+            { text: "乌云遮蔽了整个天空，闪电便已在其中酝酿。", source: "《天行九歌》旁白" },
+            { text: "白日梦醒蝴蝶飞远。沧海大瀚彼岸无垠，一眼千山白驹掠影。", source: "《天行九歌》韩非" },
+            { text: "高楼危乎流沙逆鳞，烽火乍起寒雨将夜。黄金之月白银星，冰心如玉君自名。", source: "《天行九歌》韩非" },
+            { text: "烽火诸侯兮不周将倾，天国已远兮世若空冢。", source: "《天行九歌》佚名" },
+            { text: "黄金御座上枯骨长眠，万邦之邦间众王归来。", source: "《天行九歌》佚名" },
+            { text: "夜帝之息渐吐，天庭之穹无形。巫妃曼舞泣雨，铁兵百战平沙。", source: "《天行九歌》佚名" },
+            { text: "浅水喧哗，深潭无波。", source: "《天行九歌》韩非" },
+            { text: "咏不尽日落星沉，以地为曲，奏不完岁月流年。", source: "《天行九歌》旁白" },
+            { text: "聚散流沙，有利则聚，无利则散，风可以吹散流沙，但流沙也可以四处蔓延，无孔不入。", source: "《天行九歌》韩非" },
+            { text: "我心中的九十九，是天下的九十九，是生民不再流离的九十九。", source: "《天行九歌》韩非" },
+            { text: "大周共主天下八百年，孔子著春秋，战国分七雄，这天下分分合合，最终受苦的总是芸芸众生。", source: "《天行九歌》嬴政" },
+            { text: "先生师出儒家，又创立法术，融两家之大成，对此自然思悟更甚。", source: "《天行九歌》嬴政" },
+            { text: "法为社会运行提供了刚性的保障，而儒家的教化为社会注入了柔性力量，刚柔并济，相得益彰，此乃治世之核心。", source: "《天行九歌》嬴政" },
+            { text: "秩序的基石，赋予仁义礼智信的滋养，形成了一套完善的整体社会规则体系和道德标准。", source: "《天行九歌》嬴政" },
+            { text: "我欲铸一把天子之剑，以七国为锋，山海为锷，治以五行，开以阴阳，持以春夏，行以秋冬，举世无双，天下归服。", source: "《天行九歌》嬴政" },
+            { text: "先生就是这铸剑之人，而我愿做这执剑者。", source: "《天行九歌》嬴政" },
+            { text: "天地之法却不受制于王。", source: "《天行九歌》韩非" },
+            { text: "非常之时必出非常之人，始皇帝和韩非正是这非常之人啊。", source: "《天行九歌》旁白" },
+            { text: "受命于天，既寿永昌。", source: "《天行九歌》嬴政" },
+            { text: "历史的魅力，总是能让我们有很多谈资去聊这些事情。", source: "《天行九歌》旁白" },
+            { text: "有些史书上对秦始皇的评价褒贬不一，但他的大一统理念，深刻影响了后世。", source: "《天行九歌》旁白" },
+            { text: "从此以后，不管是沧海桑田，朝代如何变换，后世的有志之士都在孜孜不倦的追求统一。", source: "《天行九歌》旁白" },
+            { text: "两个英才的会面，是心灵上的碰撞，是时代浪潮里的耀眼火花。", source: "《天行九歌》旁白" },
+            { text: "抱大才的人，要有有铁的手腕的人去实施他的理念，这是历史的必然。", source: "《天行九歌》旁白" },
+            { text: "韩非子的死，是时代的遗憾，却也是他理念得以传播的开端。", source: "《天行九歌》旁白" },
+            { text: "秦始皇最终运用韩非的理论，统一了六国，开创了千古一帝的伟业。", source: "《天行九歌》旁白" },
+            { text: "这就是历史的车轮，滚滚向前，无人可挡。", source: "《天行九歌》旁白" },
+            { text: "在这布满硝烟与瓦砾的乱世中，没有人能纤尘不染地活着。", source: "《天行九歌》盖聂" },
+            { text: "宁愿死作剑上的铭文，也不要被遗忘的活着！", source: "《天行九歌》盖聂" },
+            { text: "永远变幻不定的世界，如同一场无法醒来的梦境，世人在梦里迷失方向，从此再找不到回家的道路。", source: "《天行九歌》盖聂" },
+            { text: "小庄，此人武功不在你我之下。", source: "《天行九歌》盖聂" },
+            { text: "如果你留在这里，可能永远都到不了终点。", source: "《天行九歌》盖聂" },
+            { text: "了解你的对手，才能选择获胜的方式。", source: "《天行九歌》盖聂" },
+            { text: "我手中的剑存在的意义，就是要阻止你这样的人。", source: "《天行九歌》盖聂" },
+            { text: "想要成为强者，就不要回避心里的恐惧。", source: "《天行九歌》盖聂" },
+            { text: "如果提出的问题本身就有问题，那么答案又有什么用呢？", source: "《天行九歌》盖聂" },
+            { text: "我要去赴一个约。", source: "《天行九歌》卫庄" },
+            { text: "也许不会。", source: "《天行九歌》卫庄" },
+            { text: "哥，你要去哪里？", source: "《天行九歌》红莲" },
+            { text: "秦国。", source: "《天行九歌》韩非" },
+            { text: "哥，你还会回来吗？", source: "《天行九歌》红莲" },
+            { text: "放心吧，一定会。", source: "《天行九歌》韩非" },
+            { text: "想见我，或是不想见我的人，终于还是要再见面了。", source: "《天行九歌》卫庄" },
+            { text: "我喜欢清静。", source: "《天行九歌》卫庄" },
+            { text: "公子走好，明天再来啦。", source: "《天行九歌》某小二" },
+            { text: "主人，天泽素好名兵力器，我也略懂一二。", source: "《天行九歌》某下属" },
+            { text: "破局的关键，往往藏在最不起眼的细节里。", source: "《天行九歌》韩非" },
+            { text: "越是看似完美的布局，越容易露出破绽。", source: "《天行九歌》张良" },
+            { text: "乱世之中，唯有实力，才是最可靠的保障。", source: "《天行九歌》卫庄" },
+            { text: "所谓的道义，在绝对的力量面前，往往不堪一击。", source: "《天行九歌》卫庄" },
+            { text: "但道义，却是支撑着人在黑暗中前行的光。", source: "《天行九歌》盖聂" },
+            { text: "光与影，从来都是相生相伴。", source: "《天行九歌》韩非" },
+            { text: "我们在黑暗中寻找光明，却也在光明中审视黑暗。", source: "《天行九歌》紫女" },
+            { text: "每个选择的背后，都藏着无法言说的代价。", source: "《天行九歌》红莲" },
+            { text: "可即使知道代价，我们依然要做出选择，这就是人生。", source: "《天行九歌》韩非" },
+            { text: "人生如棋，落子无悔。", source: "《天行九歌》张良" },
+            { text: "我们都是这盘棋上的棋子，却也都想成为执棋之人。", source: "《天行九歌》卫庄" },
+            { text: "可真正的执棋者，是时代，是历史。", source: "《天行九歌》韩非" },
+            { text: "我们能做的，就是在这棋局中，走出属于自己的一步。", source: "《天行九歌》盖聂" },
+            { text: "帅到没朋友。", source: "《天行九歌》弹幕" },
+            { text: "我知道张大人看不上我韩非，我对张大人也没什么好感。", source: "《天行九歌》韩非" },
+            { text: "都说韩非玩世不恭，不想体物察人却如此敏锐。", source: "《天行九歌》张良" },
+            { text: "五行水克火，火克金，这块黄金竟然逆五行之理。", source: "《天行九歌》韩非" },
+            { text: "此处视野开阔，城中景致一览无余，公子可还满意？", source: "《天行九歌》紫女" },
+            { text: "知我者紫女姑娘也，果真是个看戏的好去处。", source: "《天行九歌》韩非" },
+            { text: "我知道他一向很酷，但是他需要用摔别人心爱的杯子来证明吗？", source: "《天行九歌》红莲" },
+            { text: "鞭长莫及，可望而不可得。", source: "《天行九歌》张良" },
+            { text: "你已经得到了法刑大权，得偿心愿，何必再弄这些虚情假礼，这只是你们这些王室贵胄的权力游戏，我没有兴趣。", source: "《天行九歌》某大臣" },
+            { text: "我既然执掌刑法，当然明白杀人是犯法的，一定也不会允许其他人这么做。", source: "《天行九歌》韩非" },
+            { text: "不管愿不愿意，我们都已经置身于这个名为天下的权力漩涡之中了，这已经无法改变，但我们可以一起来建立一个，全新的韩国。", source: "《天行九歌》韩非" },
+            { text: "你抱着这些书干什么。这里面有黄金珍宝，有美颜如玉，还有宇宙海天，很值钱的，而且都是易燃品。", source: "《天行九歌》韩非" },
+            { text: "有没有如胶似漆。胶和漆，易燃，易燃。", source: "《天行九歌》韩非" },
+            { text: "我看这屋里最值钱的，就是你了。", source: "《天行九歌》韩非" },
+            { text: "三人行必有我师嘛。", source: "《天行九歌》张良" },
+            { text: "主人天泽素好名兵力器，我也略懂一二。", source: "《天行九歌》某门客" },
+            { text: "夜幕在明，那八玲珑一定在暗，藏在我们意想不到的黑暗里。", source: "《天行九歌》卫庄" },
+            { text: "原来不是金蝉，而是黄雀，束手，那得看，谁才是那只螳螂。", source: "《天行九歌》韩非" },
+            { text: "魏武卒的顽强令秦军吃了不少苦头。", source: "《天行九歌》某将军" },
+            { text: "秦国把我国的文武肱骨之臣都列入了死亡名单，由一个名为罗网的暗杀组织执行。", source: "《天行九歌》韩非" },
+            { text: "明枪易躲，暗箭难防，这可如何是好。", source: "《天行九歌》某大臣" },
+            { text: "没有过人的头脑，在险恶的乱世中如何立足。", source: "《天行九歌》韩非" },
+            { text: "执剑之人，对剑以外的任何事物所起的贪欲，都会成为他的弱点。", source: "《天行九歌》盖聂" },
+            { text: "破局，就需要你那双锐利的双眼。", source: "《天行九歌》韩非" },
+            { text: "未来虽然遥不可及，但并非不可预见。", source: "《天行九歌》张良" },
+            { text: "随您说了，亦真亦假，迷局如梦，只有置身事外，俯瞰全局，才能找到，唯一出路。", source: "《天行九歌》紫女" },
+            { text: "只要四十二名甲兵各自付出一年俸禄，便能凑成所需金额，如双方相互信任，甲兵为公子康偿还债务，公子康也以白金相赠，两全其美，而不替公子康偿还赌债，甲兵毫无亏损，公子康自会殒命，答案看似必然，实则还有一种可能。", source: "《天行九歌》韩非" },
+            { text: "那就是，公子康用手下甲兵的俸禄还了债务，而额外的白金却被自己私纳，甲兵不仅没有收益，反而少了一年俸禄，而以公子康往日所为，此种情况的可能，最大。", source: "《天行九歌》韩非" },
+            { text: "最终，甲兵四十二人，无一愿意拿出俸禄，公子康也就此殒命。", source: "《天行九歌》旁白" },
+            { text: "我欲铸一把天子之剑，以七国为锋，山海为锷，治以五行，开以阴阳。", source: "《天行九歌》嬴政" },
+            { text: "这个由剑开始的故事，必将由剑来终结。", source: "《天行九歌》嬴政" },
+            { text: "既然有300人抓不住，那就用3000人，30000人。", source: "《天行九歌》嬴政" },
+            { text: "当他属于帝国，他是第一剑；如果他不再效忠于朕，天下便无他容身之地。", source: "《天行九歌》嬴政" },
+            { text: "毁灭永远比建设要简单得多。", source: "《天行九歌》嬴政" },
+            { text: "烽火诸侯兮不周将倾，天国已远兮世若空冢。", source: "《天行九歌》佚名" },
+            { text: "黄金玉座上枯骨长眠，万邦之邦间众王归来。", source: "《天行九歌》佚名" },
+            { text: "万物终将归一，唯有无常亘古。", source: "《天行九歌》佚名" },
+            { text: "独枕冬雪仰望星辰，才知天地之浩渺，自身之微末。", source: "《天行九歌》韩非" },
+            { text: "摘下面具的对话，比穿上铠甲奔赴战场更需要勇气。", source: "《天行九歌》紫女" },
+            { text: "没有什么能禁锢你的强大，除了你的内心。", source: "《天行九歌》卫庄" },
+            { text: "能者逞霸道之势，强者隐百转之谋。", source: "《天行九歌》鬼谷子" },
+            { text: "如果你感到寸步难行，也许是耀眼的光明蒙蔽了你的眼睛。", source: "《天行九歌》张良" },
+            { text: "风过而浪起千层，说明水面本就不平静。", source: "《天行九歌》韩非" },
+            { text: "强大的野兽会给予猎物时间，来倾听其逃生时绝望的喘息。", source: "《天行九歌》卫庄" },
+            { text: "权力之毒会腐蚀最强横的国家，也会腐蚀最坚韧的人。", source: "《天行九歌》韩非" },
+            { text: "占据着无力拥有的东西，是一种悲哀。", source: "《天行九歌》紫女" },
+            { text: "寻求答案，等于让他人帮你做选择，而你，放弃了自己的选择。", source: "《天行九歌》韩非" },
+            { text: "为获得老师赞赏而寻答案，老师的高度就限制了你的视野。", source: "《天行九歌》韩非" },
+            { text: "为寻求世人认同而寻答案，世人会在你身边围起高墙。", source: "《天行九歌》韩非" },
+            { text: "剑是凶器，也是百兵之君子，剑虽双刃，关键在执剑之人。", source: "《天行九歌》盖聂" },
+            { text: "仇恨就像毒药，沉浸越久，毒性越强，报复一旦开始便无法回头。", source: "《天行九歌》卫庄" },
+            { text: "说好回来的，却再也回不来了……", source: "《天行九歌》红莲" },
+            { text: "说好不回来的，终究还是回来了。", source: "《天行九歌》卫庄" },
+            { text: "情深似海，火雨难雕，爱与恨的交织会燃尽谁的青春？", source: "《天行九歌》旁白" },
+            { text: "愁云密布，暗潮汹涌，潜藏暗处的身影所谋为何？", source: "《天行九歌》旁白" },
+            { text: "拨云见日，浓雾再袭，坚定的双眼何时能看破这魔障？", source: "《天行九歌》旁白" },
+            { text: "纤纤玉手，对镜梳妆，迷雾之中如何得见真相？", source: "《天行九歌》紫女" },
+            { text: "隐秘之心，跃跃欲试，水落石出可见蛟龙游曳？", source: "《天行九歌》韩非" },
+            { text: "疑点重重，悬而未决，追寻的真相是否遥不可及？", source: "《天行九歌》张良" },
+            { text: "囚徒困境，权力之争，命运的天平能否不偏不倚？", source: "《天行九歌》韩非" },
+            { text: "谜案诡谲，死水波澜，被层层掩埋的会是真相还是人心？", source: "《天行九歌》韩非" },
+            { text: "百年怨念，夙愿未结，一曲祭祀之音可否安魂？", source: "《天行九歌》弄玉" },
+            { text: "机关之处，迷情暗藏，生与死的考验可还能铭记？", source: "《天行九歌》韩非" },
+            { text: "静夜无声，迷雾诡影，追寻的脚步可曾识破天机？", source: "《天行九歌》卫庄" },
+            { text: "惊声尖叫，血染琴弦，香消玉殒怎叹无人怜悯？", source: "《天行九歌》弄玉" },
+            { text: "美女在侧，黄金在前，一念之差竟有不测风云。", source: "《天行九歌》韩非" },
+            { text: "雨丝中带着熟悉的血腥，这才是属于夜晚的气味。", source: "《天行九歌》卫庄" },
+            { text: "有些人天生就属于深夜。", source: "《天行九歌》紫女" },
+            { text: "真相是从泥沼中打捞出来的，你若不愿弄脏鞋子，又何必赶这趟浑水？", source: "《天行九歌》韩非" },
+            { text: "每一把有故事的剑都如一首歌，曲终人散，归于尘土。", source: "《天行九歌》逆鳞剑灵" },
+            { text: "你们的相遇是一段奇缘，相处又会吟唱出怎样的长歌？", source: "《天行九歌》逆鳞剑灵" },
+            { text: "这把剑，它的名字叫做逆鳞。", source: "《天行九歌》韩非" },
+            { text: "夜幕降临，还不是最黑暗的时刻，因为梦魇还没有开始。", source: "《天行九歌》墨鸦" },
+            { text: "暴露自己在意的东西，会让敌人看清你的弱点。", source: "《天行九歌》卫庄" },
+            { text: "秦时升明月，天行颂九歌。", source: "《天行九歌》主题曲" },
+            { text: "不管愿不愿意，我们都置身在名为天下的权力漩涡中，这已无法改变。", source: "《天行九歌》韩非" },
+            { text: "我给这股无形的力量起了一个名字，叫做流沙。", source: "《天行九歌》韩非" },
+            { text: "强者可以随时改变规则，而弱者根本没有资格制定规则。", source: "《天行九歌》姬无夜" },
+            { text: "既然这世界没有规则，不如就由我来创造。", source: "《天行九歌》卫庄" },
+            { text: "盘枝错节，寻根究底，眼前所见是否会欺骗双眼？", source: "《天行九歌》韩非" },
+            { text: "心之所向，同策同谋，世事多变休好戏连台？", source: "《天行九歌》张良" },
+            { text: "前路不明，退无可退，出鞘的利剑为谁而低吟？", source: "《天行九歌》卫庄" },
+            { text: "世界上只有两种秘密，骗自己的和以为能骗住别人的。", source: "《天行九歌》紫女" },
+            { text: "有的人在浅滩上只能等死，而有的人在等待水落石出。", source: "《天行九歌》韩非" },
+            { text: "水太深的地方会掩藏太多真相，只有潮水退去，才能看清杂草和暗礁。", source: "《天行九歌》卫庄" },
+            { text: "向黑暗走去的人，或许会被黑暗吞噬，或许会化作明灯。", source: "《天行九歌》韩非" },
+            { text: "在最深沉的夜里，连自己的影子都会离你而去。", source: "《天行九歌》卫庄" },
+            { text: "天空没有痕迹，风雨已在心中。", source: "《天行九歌》卫庄" },
+            { text: "在政客眼中，世上只有两种人，垫脚石和绊脚石。", source: "《天行九歌》翡翠虎" },
+            { text: "所有可能强过自己的人，都是潜在的威胁。", source: "《天行九歌》翡翠虎" },
+            { text: "他们做的事情如果算是一首诗，那必定是一首血腥无比的诗。", source: "《天行九歌》韩非" },
+            { text: "那是贵胄王侯的出入场所，我身份卑微，可不沾这份光。", source: "《天行九歌》某角色" },
+            { text: "你身边美女如云，就算要伤公子心，也轮不到我。", source: "《天行九歌》红莲" },
+            { text: "问题是，为什么你会有女人就不是对手的可笑错觉呢！", source: "《天行九歌》紫女" },
+            { text: "你动了紫兰轩的人，唯一的结果就是以命偿命。", source: "《天行九歌》卫庄" },
+            { text: "皑皑血衣候，石上翡翠虎。碧海潮女妖，月下蓑衣客。", source: "《天行九歌》佚名" },
+            { text: "蝎子和人最大的区别在于，蝎子往往会亮出自己的狠毒，而人则会将之隐藏。", source: "《天行九歌》白亦非" },
+            { text: "枯井中的人仰观宇宙万千，坐拥天下者四顾高墙如井。", source: "《天行九歌》韩非" },
+            { text: "天空其实是无色的，但眼睛欺骗了你；灵魂其实是无欲的，但感情欺骗了你。", source: "《天行九歌》子言孤铭" },
+            { text: "执着与执念的区别，前者是为了守护珍视的人，后者则是逃避内心的怯懦。", source: "《天行九歌》韩非" },
+            { text: "利益这杯美酒让人陶醉，但也同样剧毒无比。", source: "《天行九歌》紫女" },
+            { text: "敢于弯腰的树枝，便不会被冰雪压折。", source: "《天行九歌》紫女" },
+            { text: "在落子的瞬间，棋手也是心魔控制的棋子。", source: "《天行九歌》紫女" },
+            { text: "这世上的事情，有的时候看似有利实则无利，看似劣势却是优势。", source: "《天行九歌》韩非" },
+            { text: "不要随意翻动回忆，因为它是不可测的深渊。", source: "《天行九歌》紫女" },
+            { text: "想要看清雾中的景物，不能仅仅相信自己的眼睛。", source: "《天行九歌》紫女" },
+            { text: "有些人没有见过汪洋，以为江河最为壮美，而有些人，通过一片落叶，却能看到整个秋天。", source: "《天行九歌》张良" },
+            { text: "行万里路，才能见天地之广阔。心，如果在深井，眼中的天空就会变小。", source: "《天行九歌》张良" },
+            { text: "善观气象者，望云知变，闻风而动。", source: "《天行九歌》张良" },
+            { text: "十年可见春去秋来，百年可证生老病死，千年可叹王朝更替，万年可见斗转星移。", source: "《天行九歌》韩非" },
+            { text: "凡人如果用一天的视野，去窥探百万年的天地，是否就如同井底之蛙。", source: "《天行九歌》韩非" },
+            { text: "有形的生命的确非常脆弱，但是无形的力量就会坚不可破。", source: "《天行九歌》韩非" },
+            { text: "天地之法，执行不怠。", source: "《天行九歌》韩非" },
+            { text: "七国的天下，我要九十九。", source: "《天行九歌》韩非" },
+            { text: "天下寥寥，苍生涂涂，诸子百家，唯我纵横。", source: "《天行九歌》鬼谷子" },
+            { text: "一怒而诸侯惧，安居则天下息。", source: "《天行九歌》鬼谷子" },
+            { text: "每盏灯光下都有照不亮的黑影，越繁华的城市越像一座丛林。", source: "《天行九歌》卫庄" },
+            { text: "潮湿阴暗的角落里充满了危险的猛兽，随时准备撕碎无辜弱小的猎物。", source: "《天行九歌》卫庄" },
+            { text: "捕食留下的血迹，像满脸皱纹看着城市衰老。", source: "《天行九歌》旁白" },
+            { text: "若承受不了十指连心的痛楚，就别去轻易拼凑记忆的碎片。", source: "《天行九歌》紫女" },
+            { text: "锋芒毕露不一定耀眼，忍辱负重才是求生之道。", source: "《天行九歌》韩非" },
+            { text: "世间本没有相思，奈何分离人世，将痴心种出了果实。", source: "《天行九歌》红莲" },
+            { text: "我欲铸一把天子之剑，可愿与我一同去开创这千古一国之梦。", source: "《天行九歌》嬴政" },
+            { text: "剑圣真的很强吗？", source: "《天行九歌》嬴政" },
+            { text: "夜帝之息渐吐，天庭之穹无形。巫妃漫舞泣雨，铁兵百战平沙。", source: "《天行九歌》佚名" },
+            { text: "独枕冬雪仰望星辰，才知天地之浩渺，自身之微末。", source: "《天行九歌》韩非" },
+            { text: "万物终将归一，唯有无常亘古。", source: "《天行九歌》佚名" },
+            { text: "浅水喧哗，深潭无波。", source: "《天行九歌》韩非" },
+            { text: "摘下面具的对话，比穿上铠甲奔赴战场更需要勇气。", source: "《天行九歌》紫女" },
+            { text: "没有什么能禁锢你的强大，除了你的内心。", source: "《天行九歌》卫庄" },
+            { text: "能者逞霸道之势，强者隐百转之谋。", source: "《天行九歌》鬼谷子" },
+            { text: "如果你感到寸步难行，也许是耀眼的光明蒙蔽了你的眼睛。", source: "《天行九歌》张良" },
+            { text: "风过而浪起千层，说明水面本就不平静。", source: "《天行九歌》韩非" },
+            { text: "强大的野兽会给予猎物时间，来倾听其逃生时绝望的喘息。", source: "《天行九歌》卫庄" },
+            { text: "权力之毒会腐蚀最强横的国家，也会腐蚀最坚韧的人。", source: "《天行九歌》韩非" },
+            { text: "占据着无力拥有的东西，是一种悲哀。", source: "《天行九歌》紫女" },
+            { text: "寻求答案，等于让他人帮你做选择，而你，放弃了自己的选择。", source: "《天行九歌》韩非" },
+            { text: "为获得老师赞赏而寻答案，老师的高度就限制了你的视野。", source: "《天行九歌》韩非" },
+            { text: "为寻求世人认同而寻答案，世人会在你身边围起高墙。", source: "《天行九歌》韩非" },
+            { text: "剑是凶器，也是百兵之君子，剑虽双刃，关键在执剑之人。", source: "《天行九歌》盖聂" },
+            { text: "仇恨就像毒药，沉浸越久，毒性越强，报复一旦开始便无法回头。", source: "《天行九歌》卫庄" },
+            { text: "说好回来的，却再也回不来了……", source: "《天行九歌》红莲" },
+            { text: "说好不回来的，终究还是回来了。", source: "《天行九歌》卫庄" },
+            { text: "情深似海，火雨难雕，爱与恨的交织会燃尽谁的青春？", source: "《天行九歌》旁白" },
+            { text: "愁云密布，暗潮汹涌，潜藏暗处的身影所谋为何？", source: "《天行九歌》旁白" },
+            { text: "拨云见日，浓雾再袭，坚定的双眼何时能看破这魔障？", source: "《天行九歌》旁白" },
+            { text: "纤纤玉手，对镜梳妆，迷雾之中如何得见真相？", source: "《天行九歌》紫女" },
+            { text: "隐秘之心，跃跃欲试，水落石出可见蛟龙游曳？", source: "《天行九歌》韩非" },
+            { text: "疑点重重，悬而未决，追寻的真相是否遥不可及？", source: "《天行九歌》张良" },
+            { text: "囚徒困境，权力之争，命运的天平能否不偏不倚？", source: "《天行九歌》韩非" },
+            { text: "谜案诡谲，死水波澜，被层层掩埋的会是真相还是人心？", source: "《天行九歌》韩非" },
+            { text: "百年怨念，夙愿未结，一曲祭祀之音可否安魂？", source: "《天行九歌》弄玉" },
+            { text: "机关之处，迷情暗藏，生与死的考验可还能铭记？", source: "《天行九歌》韩非" },
+            { text: "静夜无声，迷雾诡影，追寻的脚步可曾识破天机？", source: "《天行九歌》卫庄" },
+            { text: "惊声尖叫，血染琴弦，香消玉殒怎叹无人怜悯？", source: "《天行九歌》弄玉" },
+            { text: "美女在侧，黄金在前，一念之差竟有不测风云。", source: "《天行九歌》韩非" },
+            { text: "雨丝中带着熟悉的血腥，这才是属于夜晚的气味。", source: "《天行九歌》卫庄" },
+            { text: "有些人天生就属于深夜。", source: "《天行九歌》紫女" },
+            { text: "真相是从泥沼中打捞出来的，你若不愿弄脏鞋子，又何必赶这趟浑水？", source: "《天行九歌》韩非" },
+            { text: "每一把有故事的剑都如一首歌，曲终人散，归于尘土。", source: "《天行九歌》逆鳞剑灵" },
+            { text: "你们的相遇是一段奇缘，相处又会吟唱出怎样的长歌？", source: "《天行九歌》逆鳞剑灵" },
+            { text: "这把剑，它的名字叫做逆鳞。", source: "《天行九歌》韩非" },
+            { text: "夜幕降临，还不是最黑暗的时刻，因为梦魇还没有开始。", source: "《天行九歌》墨鸦" },
+            { text: "暴露自己在意的东西，会让敌人看清你的弱点。", source: "《天行九歌》卫庄" },
+            { text: "秦时升明月，天行颂九歌。", source: "《天行九歌》主题曲" },
+            { text: "不管愿不愿意，我们都置身在名为天下的权力漩涡中，这已无法改变。", source: "《天行九歌》韩非" },
+            { text: "我给这股无形的力量起了一个名字，叫做流沙。", source: "《天行九歌》韩非" },
+            { text: "强者可以随时改变规则，而弱者根本没有资格制定规则。", source: "《天行九歌》姬无夜" },
+            { text: "既然这世界没有规则，不如就由我来创造。", source: "《天行九歌》卫庄" },
+            { text: "盘枝错节，寻根究底，眼前所见是否会欺骗双眼？", source: "《天行九歌》韩非" },
+            { text: "心之所向，同策同谋，世事多变休好戏连台？", source: "《天行九歌》张良" },
+            { text: "前路不明，退无可退，出鞘的利剑为谁而低吟？", source: "《天行九歌》卫庄" },
+            { text: "世界上只有两种秘密，骗自己的和以为能骗住别人的。", source: "《天行九歌》紫女" },
+            { text: "有的人在浅滩上只能等死，而有的人在等待水落石出。", source: "《天行九歌》韩非" },
+            { text: "水太深的地方会掩藏太多真相，只有潮水退去，才能看清杂草和暗礁。", source: "《天行九歌》卫庄" },
+            { text: "向黑暗走去的人，或许会被黑暗吞噬，或许会化作明灯。", source: "《天行九歌》韩非" },
+            { text: "在最深沉的夜里，连自己的影子都会离你而去。", source: "《天行九歌》卫庄" },
+            { text: "天空没有痕迹，风雨已在心中。", source: "《天行九歌》卫庄" },
+            { text: "在政客眼中，世上只有两种人，垫脚石和绊脚石。", source: "《天行九歌》翡翠虎" },
+            { text: "所有可能强过自己的人，都是潜在的威胁。", source: "《天行九歌》翡翠虎" },
+            { text: "他们做的事情如果算是一首诗，那必定是一首血腥无比的诗。", source: "《天行九歌》韩非" },
+            { text: "那是贵胄王侯的出入场所，我身份卑微，可不沾这份光。", source: "《天行九歌》某角色" },
+            { text: "你身边美女如云，就算要伤公子心，也轮不到我。", source: "《天行九歌》红莲" },
+            { text: "问题是，为什么你会有女人就不是对手的可笑错觉呢！", source: "《天行九歌》紫女" },
+            { text: "你动了紫兰轩的人，唯一的结果就是以命偿命。", source: "《天行九歌》卫庄" },
+            { text: "皑皑血衣候，石上翡翠虎。碧海潮女妖，月下蓑衣客。", source: "《天行九歌》佚名" },
+            { text: "蝎子和人最大的区别在于，蝎子往往会亮出自己的狠毒，而人则会将之隐藏。", source: "《天行九歌》白亦非" },
+            { text: "枯井中的人仰观宇宙万千，坐拥天下者四顾高墙如井。", source: "《天行九歌》韩非" },
+            { text: "天空其实是无色的，但眼睛欺骗了你；灵魂其实是无欲的，但感情欺骗了你。", source: "《天行九歌》子言孤铭" },
+            { text: "执着与执念的区别，前者是为了守护珍视的人，后者则是逃避内心的怯懦。", source: "《天行九歌》韩非" },
+            { text: "利益这杯美酒让人陶醉，但也同样剧毒无比。", source: "《天行九歌》紫女" },
+            { text: "敢于弯腰的树枝，便不会被冰雪压折。", source: "《天行九歌》紫女" },
+            { text: "在落子的瞬间，棋手也是心魔控制的棋子。", source: "《天行九歌》紫女" },
+            { text: "这世上的事情，有的时候看似有利实则无利，看似劣势却是优势。", source: "《天行九歌》韩非" },
+            { text: "不要随意翻动回忆，因为它是不可测的深渊。", source: "《天行九歌》紫女" },
+            { text: "想要看清雾中的景物，不能仅仅相信自己的眼睛。", source: "《天行九歌》紫女" },
+            { text: "有些人没有见过汪洋，以为江河最为壮美，而有些人，通过一片落叶，却能看到整个秋天。", source: "《天行九歌》张良" },
+            { text: "行万里路，才能见天地之广阔。心，如果在深井，眼中的天空就会变小。", source: "《天行九歌》张良" },
+            { text: "善观气象者，望云知变，闻风而动。", source: "《天行九歌》张良" },
+            { text: "十年可见春去秋来，百年可证生老病死，千年可叹王朝更替，万年可见斗转星移。", source: "《天行九歌》韩非" },
+            { text: "凡人如果用一天的视野，去窥探百万年的天地，是否就如同井底之蛙。", source: "《天行九歌》韩非" },
+            { text: "有形的生命的确非常脆弱，但是无形的力量就会坚不可破。", source: "《天行九歌》韩非" },
+            { text: "天地之法，执行不怠。", source: "《天行九歌》韩非" },
+            { text: "七国的天下，我要九十九。", source: "《天行九歌》韩非" },
+            { text: "天下寥寥，苍生涂涂，诸子百家，唯我纵横。", source: "《天行九歌》鬼谷子" },
+            { text: "一怒而诸侯惧，安居则天下息。", source: "《天行九歌》鬼谷子" },
+            { text: "每盏灯光下都有照不亮的黑影，越繁华的城市越像一座丛林。", source: "《天行九歌》卫庄" },
+            { text: "潮湿阴暗的角落里充满了危险的猛兽，随时准备撕碎无辜弱小的猎物。", source: "《天行九歌》卫庄" },
+            { text: "捕食留下的血迹，像满脸皱纹看着城市衰老。", source: "《天行九歌》旁白" },
+            { text: "若承受不了十指连心的痛楚，就别去轻易拼凑记忆的碎片。", source: "《天行九歌》紫女" },
+            { text: "锋芒毕露不一定耀眼，忍辱负重才是求生之道。", source: "《天行九歌》韩非" },
+            { text: "世间本没有相思，奈何分离人世，将痴心种出了果实。", source: "《天行九歌》红莲" },
+            { text: "当他属于帝国，他是第一剑；如果他不再效忠于朕，天下便无他容身之地。", source: "《天行九歌》嬴政" },
+            { text: "既然有300人抓不住，那就用3000人，30000人。", source: "《天行九歌》嬴政" },
+            { text: "毁灭永远比建设要简单得多。", source: "《天行九歌》嬴政" },
+            { text: "这个由剑开始的故事，必将由剑来终结。", source: "《天行九歌》嬴政" }
+        ];
+
+        // 生成100个卡片的数据
+        const extendedQuotes = [];
+        for (let i = 0; i < 10; i++) {
+            quotes.forEach(quote => {
+                extendedQuotes.push({
+                    text: quote.text,
+                    source: quote.source,
+                    // 为每个重复的卡片添加一个唯一标识
+                    id: `card-${i}-${quote.source}`
+                });
+            });
+        }
+
+        // 打乱卡片顺序
+        const shuffledQuotes = extendedQuotes.sort(() => Math.random() - 0.5);
+
+        const container = document.getElementById('container');
+        let currentIndex = 0;
+        const visibleCards = 3; // 同时显示的卡片数量
+
+        // 阻止页面默认滚动
+        document.body.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        function updateCardPositions() {
+            Array.from(container.children).forEach((card, idx) => {
+                const offset = {
+                    x: (Math.random() - 0.5) * 10,  // 水平偏移 ±5px
+                    y: -idx * 2,                    // 垂直堆叠偏移
+                    rotate: (Math.random() - 0.5) * 3  // 旋转角度 ±1.5度
+                };
+                
+                card.style.transform = `translate(-50%, -50%) 
+                                      translate(${offset.x}px, ${offset.y}px) 
+                                      rotate(${offset.rotate}deg)
+                                      scale(${1 - (idx * 0.02)})`;
+                card.style.zIndex = visibleCards - idx;
+            });
+        }
+
+        function getPatternClass(text) {
+            // 根据文字内容选择合适的背景纹理
+            if (text.includes('花') || text.includes('梅')) return 'pattern-flower';
+            if (text.includes('云') || text.includes('天')) return 'pattern-cloud';
+            if (text.includes('星') || text.includes('月')) return 'pattern-star';
+            if (text.includes('情') || text.includes('爱')) return 'pattern-heart';
+            if (text.includes('泪') || text.includes('雨')) return 'pattern-rain';
+            return 'pattern-heart'; // 默认使用心形图案
+        }
+
+        function createCard(quote, index) {
+            const card = document.createElement('div');
+            card.className = `card ${getPatternClass(quote.text)}`;
+            
+            // 初始位置设置
+            const offset = {
+                x: (Math.random() - 0.5) * 10,
+                y: -index * 2,
+                rotate: (Math.random() - 0.5) * 3
+            };
+            
+            card.style.transform = `translate(-50%, -50%) 
+                                  translate(${offset.x}px, ${offset.y}px) 
+                                  rotate(${offset.rotate}deg)
+                                  scale(${1 - (index * 0.02)})`;
+            card.style.zIndex = visibleCards - index;
+            
+            card.innerHTML = `
+                <div class="quote">${quote.text}</div>
+                <div class="source">——${quote.source}</div>
+                <button class="copy-btn">复制文字</button>
+            `;
+
+            // 添加复制功能
+            const copyBtn = card.querySelector('.copy-btn');
+            copyBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const textToCopy = `${quote.text} ——${quote.source}`;
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    copyBtn.textContent = '已复制';
+                    copyBtn.classList.add('copied');
+                    setTimeout(() => {
+                        copyBtn.textContent = '复制文字';
+                        copyBtn.classList.remove('copied');
+                    }, 1500);
+                });
+            });
+
+            let startX = 0, startY = 0, currentX = 0, currentY = 0;
+            let isDragging = false;
+            let initialOffset = null;
+
+            function handleStart(e) {
+                isDragging = true;
+                card.style.transition = 'none';
+                
+                card.style.zIndex = 1000;
+                
+                if (e.type === "touchstart") {
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                } else if (e.type === "mousedown") {
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    e.preventDefault();
+                }
+                
+                initialOffset = offset;
+            }
+
+            function handleMove(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                
+                if (e.type === "touchmove") {
+                    currentX = e.touches[0].clientX - startX;
+                    currentY = e.touches[0].clientY - startY;
+                } else if (e.type === "mousemove") {
+                    currentX = e.clientX - startX;
+                    currentY = e.clientY - startY;
+                }
+                
+                const rotate = currentX * 0.1;
+                card.style.transform = `translate(-50%, -50%) 
+                                      translate(${currentX}px, ${currentY}px) 
+                                      rotate(${rotate}deg)`;
+            }
+
+            function handleEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                card.style.transition = 'all 0.5s ease';
+                
+                if (Math.abs(currentX) > 100 || Math.abs(currentY) > 100) {
+                    const direction = currentX < 0 ? -1 : 1;
+                    card.style.transform = `translate(-50%, -50%) 
+                                          translate(${direction * window.innerWidth * 1.5}px, ${currentY}px) 
+                                          rotate(${currentX * 0.1}deg)`;
+                    
+                    setTimeout(() => {
+                        card.remove();
+                        currentIndex++;
+                        
+                        if (currentIndex + visibleCards <= shuffledQuotes.length) {
+                            const newCard = createCard(shuffledQuotes[currentIndex + visibleCards - 1], visibleCards - 1);
+                            container.appendChild(newCard);
+                            updateCardPositions();
+                        }
+                    }, 500);
+                } else {
+                    card.style.zIndex = visibleCards - index;
+                    card.style.transform = `translate(-50%, -50%) 
+                                          translate(${offset.x}px, ${offset.y}px) 
+                                          rotate(${offset.rotate}deg)
+                                          scale(${1 - (index * 0.02)})`;
+                }
+            }
+
+            card.addEventListener('touchstart', handleStart);
+            card.addEventListener('touchmove', handleMove);
+            card.addEventListener('touchend', handleEnd);
+            card.addEventListener('mousedown', handleStart);
+            document.addEventListener('mousemove', handleMove);
+            document.addEventListener('mouseup', handleEnd);
+
+            return card;
+        }
+
+        // 初始化显示前3张卡片
+        for (let i = 0; i < visibleCards; i++) {
+            if (i < shuffledQuotes.length) {
+                const card = createCard(shuffledQuotes[i], i);
+                container.appendChild(card);
+            }
+        }
+
+        // 防止鼠标拖动时选中文本
+        document.addEventListener('selectstart', (e) => {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
